@@ -12,7 +12,7 @@
 
 ## Why this exists
 
-In my first engineering year I co-wrote, with a classmate, a colour-ball detector in plain C: RGB thresholds, then the largest connected component (repository `PFR`). That recipe works when the thing to find is a colour you can name in advance; a scratch on a screw thread is not. This repository is the learned-feature successor of that idea: the detector only ever sees good parts, and the accept/reject threshold is also set from good parts only, because that is all a line has on its first day. My class runs a final-year team project on the Industry 4.0 smart factory (Usine 4.0) this year; this repository is a personal side project, separate from it, built in October 2026 with AI coding assistance (see the commit trailers). Its goal is to know the two reference methods well enough to re-derive them, and to see what a headline AUROC is worth once a threshold has to be chosen.
+Classical threshold-based colour segmentation (such as [`PFR`](https://github.com/guilhem0908/PFR)) breaks down on subtle industrial defects like surface scratches or missing threads. This standalone study re-implements PaDiM and PatchCore from scratch in PyTorch using only anomaly-free training parts, calibrates rejection thresholds via conformal quantiles on held-out good samples, and evaluates the false-reject vs. defect-escape trade-off on five MVTec AD categories beyond headline AUROC scores.
 
 ## Results
 
